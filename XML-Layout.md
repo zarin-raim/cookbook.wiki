@@ -48,4 +48,4 @@ To uniquely identify the specific object add ID in XML Layout for that object. E
 To get the view object from your activity there is a method called `findViewByID(R.id.roll_button)`.
 > Method #1. `findViewByID(R.id.roll_button)`
 
-The activity will take the view hierarchy associated with it, search that hierarchy for the view with the ID you specified. Once it finds the view, it will return a reference to the Kotlin view object that we can use from our activity.
+The activity will take the view hierarchy associated with it, search that hierarchy for the view with the ID you specified. Once it finds the view, it will return a reference to the Kotlin view object that we can use from our activity. To make this process efficient, we can make a field for the view. We can't initialize it until setContentView is called, so we use `lateinit` keyword. `lateinit` promises the compiler that the variable will be initialized before calling any operations on it.
