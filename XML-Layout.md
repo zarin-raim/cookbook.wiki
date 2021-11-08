@@ -1,8 +1,8 @@
-# View groups
+##  View groups
 
 View groups are responsible for holding multiple views on screen and helping to specify their positions.
 
-## LinearLayout
+### LinearLayout
 It positions the views one after another horizontally as in a row of views (default) or vertically as in a stack of views.
 
 ```xml
@@ -34,4 +34,18 @@ It positions the views one after another horizontally as in a row of views (defa
 * `30sp` scale independent pixels is a measurement for sizing text independently of the device's display quality
 * Good practice: move all of the user facing strings inside of a resource file `strings.xml`. This allows us to define strings in one location and easily change them in the future anywhere they're used. Also it is easier to translate app to different languages and dialects.
 
-## ConstraintLayout
+### ConstraintLayout
+
+
+## Connect views to the activity
+
+During Layout Inflation, the Views defined in the XML layout files are turned (inflated) into Kotlin View objects in memory. Once this happens, the Activity can then draw these objects to the screen and also dynamically modify them.
+
+Inflated View objects are organized into what's known as a view hierarchy tree, which is a tree of views that matches the structure in layout XML file.
+
+To uniquely identify the specific object add ID in XML Layout for that object. Every time we define and ID for a view of the XML file, an integer constant is automatically created with that ID's name in a generated class called R (Resource).
+
+To get the view object from your activity there is a method called `findViewByID(R.id.roll_button)`.
+> Method #1. `findViewByID(R.id.roll_button)`
+
+The activity will take the view hierarchy associated with it, search that hierarchy for the view with the ID you specified. Once it finds the view, it will return a reference to the Kotlin view object that we can use from our activity.
