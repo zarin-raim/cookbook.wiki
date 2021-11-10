@@ -144,3 +144,50 @@ class ...Activity.kt : ...Activity() {
     } 
 }
 ```
+
+## App Navigation
+
+### Navigation patterns and controls
+Action bar is a dedicated space for app branding and identity that also indicates the user's location in the app. It gives access to navigation features in a predictable way, such as navigation drawer, app button and overflow menu.
+
+The overflow menu is a drop-down list of items that can contain navigation destinations.
+
+The drawer icon is used to open the navigation drawer, which is a menu with a header that slides out from the side of the app.
+
+Fragment is a portion of the UI of that activity. Activity can contain one or more fragments and we could swap them for other fragments.
+
+### Fragments
+
+The activity operates as a frame that contains the UI fragments and can provide UI elements that surround the fragment.
+
+UI fragments generally operate like a view within the activity's layout, but like an activity you must create a subclass of fragment to use it.
+
+This gives you a layout with a convenient place to put UI logic, the foundation of a reusable UI component. Activities now the OS's entry point to the app, since most of UI end up being implemented in the fragments, but the OS can only open activities.
+
+Within an activity, we tell Android which layout to use by calling `setContentView` in `onCreate`.
+
+The activity then inflates the layout and places it correctly within the activity's layout hierarchy.
+
+With fragments we manually inflate and return the inflated layout within the `onCreateView` method which is independent of `onCreate`
+
+Fragments do not inherit from the context class (activities do), we have to use context property within a fragment to have access to `AppData` typically associated with the context
+
+### Navigation
+As we navigate through activities in Android, the previous activities from within the app as well as from previous apps are arranged in the Back Stack. It is ordered based upon the order in which each activity is opened.
+
+Fragments can have similar back stack, except that the entire stack is contained within the activity. All of this is controlled by a class called the fragment manager.
+
+When a fragment is instantiated by the fragment manager, the fragment transaction can optionally be added to the fragment back stack.
+
+### Android's principles of navigation
+
+1. There's Always a Starting Place
+Apps have a fixed starting destination, which is the screen the user sees, and they launch your app from the launcher. This destination should also be the last screen the user sees when they return to the launcher after pressing the back button.
+
+2. You Can Always Go Back
+The navigation state of your app should be represented with a LIFO structure - back stack. This navigation stack has start destination  at the bottom of the stack and the current destination at the top of the stack. Operations that change the navigation stack should always operate on the top of the navigation stack, either by pushing a new destination onto the top of the stack or poping the topmost destination off the stack.
+
+3. Up goes Back (Mostly)
+Involves the way the user gets back to a previous destination. The up button in the action bar and the system back button both work the same way when navigation within your apps task.
+
+The back button will also navigate out of your app into other apps, typically the launcher. Correspondingly, if the user is at the start destination, the up button should not be shown.
