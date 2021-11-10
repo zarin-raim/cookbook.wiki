@@ -11,7 +11,8 @@ Text(
     modifier = Modifier.verticalScroll(scroll)
 )
 ```
-## EditText
+## TextField
+[Source code](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/material/material/src/commonMain/kotlin/androidx/compose/material/TextField.kt)
 
 ```kotlin
 var value by remember { mutableStateOf("") }
@@ -22,8 +23,9 @@ TextField(
    onValueChange = {value = it},
    label = {
        Text(stringResource(id = R.string.what_is_your_nickname))
-   }
-   maxLines = 1,
+   },
+   singleLine = true,
+   keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
 )
 ```
