@@ -46,6 +46,12 @@ It positions the views one after another horizontally as in a row of views (defa
 
 ### ConstraintLayout
 
+Constraint is a connection or alignment to another UI element, to the parent layout, or to an invisible guideline.
+Advantages of ConstraintLayout
+- make responsive to screens and resolutions
+- usually flatter view hierarchy
+- optimized for laying out its views
+- free form - place vies anywhere, and the editor helps add constraints
 
 ## Connect views to the activity
 
@@ -59,3 +65,82 @@ To get the view object from your activity there is a method called `findViewByID
 > Method #1. `findViewByID(R.id.roll_button)`
 
 The activity will take the view hierarchy associated with it, search that hierarchy for the view with the ID you specified. Once it finds the view, it will return a reference to the Kotlin view object that we can use from our activity. To make this process efficient, we can make a field for the view. We can't initialize it until setContentView is called, so we use `lateinit` keyword. `lateinit` promises the compiler that the variable will be initialized before calling any operations on it.
+
+### Binding
+When we use findViewByID method, Android has to traverse the view hierarchy to find it for us at runtime, this can take enough time that it can slow down the app for the user. 
+
+To fix this there is a technique and pattern called Data Binding, that allows us to connect a layout to an a activity or fragment at compile time. The compiler generates a helper class called a binding class when the activity is created. Then we can access the view through this generated binding class.
+
+#### Views
+
+1. Enable databing
+
+build.gradle(Module: .app)
+```gradle
+android {
+    buildFeatures {
+        viewBinding true
+    }
+}
+```
+
+2. Create a variable to access views
+
+...Activity.kt
+```kotlin
+class ...Activity.kt : ...Activity() {
+    private lateinit var binding: Activity...Binding
+    override fun onCreate(...) {
+        binding = Activity...Binding.inflate(layoutInflater)
+        setContentView(binding.root)
+    } 
+}
+```
+
+#### Data
+Binding view to a data class, so that the data is directly available to the view.
+
+1. Create class for data
+
+MyName.kt
+```kotlin
+data class MyName(
+    var name: String = "",
+    var nickname: String = "")
+```
+
+2. Connect class to the layout
+
+activity_....xml
+```xml
+<layout>
+    <data>
+        <variable
+            name="myName"
+            type="path.to.class.MyName" />
+    </data>
+</layout>
+```
+
+3. Reference to the data
+
+```xml
+<TextView
+    android:text="@={myName.name}/>
+```
+
+4. Create actual data
+
+...Activity.kt
+```kotlin
+class ...Activity.kt : ...Activity() {
+    private lateinit var binding: Activity...Binding
+    private var myName: MyName = MyName(name = "John Doe")
+
+    override fun onCreate(...) {
+        binding = Activity...Binding.inflate(layoutInflater)
+        binding.myName = myName
+        setContentView(binding.root)
+    } 
+}
+```
