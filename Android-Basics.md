@@ -11,4 +11,4 @@ States are:
 
 States are needed to program 
 - proactively - to clean up unused resources
-- defensively - in case OS restart an app
+- defensively - in case OS restarts an app
