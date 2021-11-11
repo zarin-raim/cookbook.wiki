@@ -179,15 +179,34 @@ Fragments can have similar back stack, except that the entire stack is contained
 
 When a fragment is instantiated by the fragment manager, the fragment transaction can optionally be added to the fragment back stack.
 
-### Android's principles of navigation
+### Android's Principles of Navigation
 
 1. There's Always a Starting Place
+
 Apps have a fixed starting destination, which is the screen the user sees, and they launch your app from the launcher. This destination should also be the last screen the user sees when they return to the launcher after pressing the back button.
 
 2. You Can Always Go Back
+
 The navigation state of your app should be represented with a LIFO structure - back stack. This navigation stack has start destination  at the bottom of the stack and the current destination at the top of the stack. Operations that change the navigation stack should always operate on the top of the navigation stack, either by pushing a new destination onto the top of the stack or poping the topmost destination off the stack.
 
 3. Up goes Back (Mostly)
+
 Involves the way the user gets back to a previous destination. The up button in the action bar and the system back button both work the same way when navigation within your apps task.
 
 The back button will also navigate out of your app into other apps, typically the launcher. Correspondingly, if the user is at the start destination, the up button should not be shown.
+
+### Back stack manipulation
+A navigation action can manipulate the back stack as it moves to the next destination.
+
+Pop inclusive tells the navigation component to pop FragmentTransactions over, until it finds the one that returns the selected fragment including the fragment transaction. Othrewise it executes.
+
+### Intents and Sharing
+An **intent** indicates intention of your app - description of something that the app wants an activity to perform.
+- **explicit** intent is used to launch an activity using the name of the target activity class, typically used to launch other activities within your application.
+- **implicit** intent provide an abstract description of the operation to be performed, to launch activities that are exposed by other applications. 
+
+Intent Action is the type of thing that the app wants to have done on its behalf. 
+
+Intent category adds a subtype to the action.
+
+Intent data type allows activities to support specific data types.
