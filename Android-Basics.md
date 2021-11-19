@@ -3,12 +3,76 @@
 Lifecycle is made up of the different states that the activity goes through from when it's first initialized to when it's finally destroyed.
 
 States are:
-- Initialized
-- Created
-- Started
-- Resumed
-- Destroyed
+- Initialized - starting state, immediately goes to Created
+- Created - created, but not visible and doesn't has focus
+- Started - visible, doesn't have focus
+- Resumed - running visible and has focus
+- Destroyed - can be ejected from memory at any point and should not be referenced or interacted with
 
 States are needed to program 
 - proactively - to clean up unused resources
 - defensively - in case OS restarts an app
+
+### Activity lifecycle
+Started - resumed - visible lifecycle
+
+We often need to change behaviour or run some code, when activity's lifecycle state changes.
+
+Activity Lifecycle Callbacks:
+- onCreate
+  - created, called once, but not yet visible
+  - one time initializations
+- onRestart - same as onCreate if app already created
+- onStart
+  - about to become visible
+  - can be called many times (ex. when navigate to home screen)
+  - start sensors, animations, etc. when visible
+- onResume 
+  - has focus (user can interact)
+  - start sensors, animations, etc. when has focus
+- onPause 
+  - loses focus (mirrored onResume)
+  - stop sensors, animation when doesn't have focus
+  - keep fast, next activity can't appear until not finished
+- onStop 
+  - goes off screen (mirrored onStart)
+  - stop everything that shouldnt run when not visible
+  - save data
+- onDestroy 
+  - final tear down
+  - release any resources that are related to the activity
+
+> Application class is a base class that containts global application state for entire app.
+
+### Fragment lifecycle
+
+Callbacks
+
+- onCreate 
+  - similar to activity's
+  - fragment is created
+- onCreateView
+  - called between onCreate and onActivityCreated
+  - create view
+- onStop
+  - similar to activity's - when user leaves fragment
+  - save fragment state (data)
+
+other callbacks:
+- onAttach: When the fragment is first attached to the activity. This is only called once during the lifecycle of the fragment.
+- onActivityCreated: Called when the activity onCreate method has returned and the activity has been initialized. If the fragment is added to an activity that's already created, this still gets called. It's purpose is to contain any code the requires the activity exists and it is called multiple times during the lifecycle of the fragment. Here you should:
+  - Execute any code that requires an activity instance
+- onStart: Called right before the fragment is visible to the user.
+- onResume: When the activity resumes the fragment. This means the fragment is visible, has focus and is running.
+- onStop: Called when the Activity’s onStop is called. The fragment no longer has focus.
+- onDestroyView: Unlike activities, fragment views are destroyed every time they go off screen. This is called after the view is no longer visible.
+  - Do not refer to views in this callback, since they are destroyed
+onDestroy: Called when the Activity’s onDestroy is called.
+- onDetach: Called when the association between the fragment and the activity is destroyed.
+
+### Cheatsheets
+[Single activity](https://medium.com/androiddevelopers/the-android-lifecycle-cheat-sheet-part-i-single-activities-e49fd3d202ab)
+
+[Multiple activities](https://medium.com/androiddevelopers/the-android-lifecycle-cheat-sheet-part-ii-multiple-activities-a411fd139f24)
+
+[Fragments](https://medium.com/androiddevelopers/the-android-lifecycle-cheat-sheet-part-iii-fragments-afc87d4f37fd)
