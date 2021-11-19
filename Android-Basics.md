@@ -76,3 +76,36 @@ onDestroy: Called when the Activity’s onDestroy is called.
 [Multiple activities](https://medium.com/androiddevelopers/the-android-lifecycle-cheat-sheet-part-ii-multiple-activities-a411fd139f24)
 
 [Fragments](https://medium.com/androiddevelopers/the-android-lifecycle-cheat-sheet-part-iii-fragments-afc87d4f37fd)
+
+### Lifecycle library
+LifecycleOwner is a class that has a lifecycle, ex. Activities and Fragments.
+LifecycleObservers allow objects to observer LifecycleOwner.
+> Observer Pattern: subject and observers. Observers are "watching" the subject. When the state of the subject changes, it notifies its list of all observers.
+
+> Configuration change is a major change a device undergoes that causes the activity to be rebuilt
+
+
+## Architecture
+
+Application architecture is agreed upon set of design rules - basic bones and structure of your app.
+ 
+Applicatiob architecture is a way of designing your app's classes and relationships between them.
+- code base more organized
+- performing in particular scenarious
+- easier to work with
+
+[Code Sample - Android Architecture Blueprints](https://github.com/googlesamples/android-architecture)
+[Code Sample - Blueprint Architecture Samples at a Glance Comparison](https://github.com/googlesamples/android-architecture/wiki/Samples-at-a-glance)
+
+### MVVM - model-view-viewmodel
+
+> separation of concerns - divide your code into classes, each separate, well-defined responsibilities
+
+- UI Controller - activity/fragment
+  - responsible for any UI related tasks (displaying views, capturing user input)
+  - when button is pressed it's immdeiately pass that information along to a viewmodel
+- ViewModel - logic
+  - decsion-making, hold specific data needed to display
+  - do simple calculations and transformations on that data so that it's ready to be displayed by the ui controller
+  - holds instances of livedata
+- LiveData
