@@ -92,7 +92,8 @@ Application architecture is agreed upon set of design rules - basic bones and st
 Applicatiob architecture is a way of designing your app's classes and relationships between them.
 - code base more organized
 - performing in particular scenarious
-- easier to work with
+- easier to work with (debugging, testing)
+- modular
 
 [Code Sample - Android Architecture Blueprints](https://github.com/googlesamples/android-architecture)
 [Code Sample - Blueprint Architecture Samples at a Glance Comparison](https://github.com/googlesamples/android-architecture/wiki/Samples-at-a-glance)
@@ -107,5 +108,23 @@ Applicatiob architecture is a way of designing your app's classes and relationsh
 - ViewModel - logic
   - decsion-making, hold specific data needed to display
   - do simple calculations and transformations on that data so that it's ready to be displayed by the ui controller
-  - holds instances of livedata
+  - holds your app's UI data. Survives configuration changes.
+  - is an abstarct class that you will extend and then implement
+  - never create viewmodel manually (it won't save the data), instead use ViewModelProvider
+    - `viewModel=ViewModelProvider.of(this).get(GameViewModel::class.java)`
+  - navigation should be in fragment
 - LiveData
+  - an observable data holder class that is also lifecycle-aware
+  - only update UI controllers that are actually on-screen
+  - Lifecycle awareness - aware of UI controller lifecycle state
+  - encapsulation `private _score` and `public score`
+
+Data binding works with viewmodels for livedata and on click listeners.
+
+## Room database
+
+Entity is an object or concept to store in the database. Entity class defines a table, each instance is stored as a table row.
+- defines a table and each instance of that class represents a row in a table, and each property defines a column.
+
+Query is a request for data or information from a database table or tables, or a request to perform some action on the data. 
+- for getting, inserting and deleting entities
