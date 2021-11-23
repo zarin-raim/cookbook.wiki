@@ -151,9 +151,17 @@ drawbacks:
 ### Couroutines
 to handle long running tasks elegantly and efficiently
 
-Coroutins let convert callback-based code to sequential code
-- easier to read
-- use language features
+- asynchronous - runs independently from the main execution steps of your program (in parallel/on a separate processor/ while the rest of the app is wait for ex. for input
+- non-blocking - the system is not blocking the main/UI thread
+- sequential code - compiler will make sure the results of the coroutine are available before continuing or resuming.
+
+Keyword `suspend` makes a function or function type available to coroutines.
+When a coroutine calls a function marked for suspend, instead of blocking until that function returns like a normal function call, it suspends exections until the result is ready,  then it resumes where it left off with the result.
+
+Coroutines need
+- job - anything that can be canceled. Job can be arranged into parent-child hierarchies so that cancellation of a parent leads to an immediate cancellation of all its children.
+- dispather - sends off coroutines to run on various threads
+- scope - combines information, including a job and dispatcher, to define the context in which the coroutine runs. Scopes keep track of coroutines 
 
 ## Room database
 
@@ -163,3 +171,32 @@ Entity is an object or concept to store in the database. Entity class defines a 
 Query is a request for data or information from a database table or tables, or a request to perform some action on the data. 
 - for getting, inserting and deleting entities
 
+## Network
+
+REST is a common stateless web architecture
+RESTful services are web services that offer this arch.
+- built using the standard web components and protocols
+
+Request are made to RESTful services in a standardized way via URIs.
+Each web srvices requests contains a URI and is transferred to using the same HTTP protocol that's used by web browsers. HTTP request contain an operation to tell the server what to do.
+- GET - get/retrieve data from server
+- POST/PUT - put new data in the server
+- DELETE - delete data from the server
+
+Server response has formatted data
+- XML
+- JSON
+
+Network layer - the API that the ViewModel uses to communicate with our web service
+`network/...ApiService.kt`
+
+
+## Offline caching
+
+Caching - storing for future use and can be accessed faster
+Caching Invalidation means knowing when the data in a cache in not correct anymore.
+
+Ways to save cache:
+- using retrofit library
+- local database
+- files
