@@ -121,6 +121,40 @@ Applicatiob architecture is a way of designing your app's classes and relationsh
 
 Data binding works with viewmodels for livedata and on click listeners.
 
+## Multithreading 
+
+Multiprocessing - multiple hardware processors that each run processess concurrently
+Multithreading - to use processors more efficiently the OS can enable an application to create more than one thread of execution within a process
+
+Infrastructure to manage threads
+- scheduler - manages priorities and makes sure all the threads get to run and finish
+- dispatcher - sets up threads and specifies a context for that to happen. Some conttexts are best for UI and some are specialized to deal with IO operations.
+
+User-facing applications usually has a main thread that runs in a foreground and can dispatch other threads that may run in a background.
+
+On Android, the main thread is a single thread that handles all updates to the UI, calls all click handlers and other UI and lifecycle callbacks.
+Main thread = UI thread. It is default thread.
+
+So it is important to not perform long operations on the main thread.
+How to avoid:
+
+### a pattern for performing long tasks: callbacks
+
+- start long running tasks on a background thread.
+- when a task completes, the callback supplied as an argument is called to inform you of the result on the main thread
+
+drawbacks:
+- hard to read and harder to reason about (when used a lot)
+  - run at some asynchronous time in the future
+- can't be used with some language features, ex. exceptions
+
+### Couroutines
+to handle long running tasks elegantly and efficiently
+
+Coroutins let convert callback-based code to sequential code
+- easier to read
+- use language features
+
 ## Room database
 
 Entity is an object or concept to store in the database. Entity class defines a table, each instance is stored as a table row.
@@ -128,3 +162,4 @@ Entity is an object or concept to store in the database. Entity class defines a 
 
 Query is a request for data or information from a database table or tables, or a request to perform some action on the data. 
 - for getting, inserting and deleting entities
+
