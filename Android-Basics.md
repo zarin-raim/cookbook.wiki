@@ -200,3 +200,18 @@ Ways to save cache:
 - using retrofit library
 - local database
 - files
+
+## Styling
+
+Themes can be used to style every view of your app at once - a light theme and a dark theme. Theme impacts the appearance of every view automatically = themes app.
+- core colors of your app
+- default font
+- apply to all views 
+Avoid to design specific elements like headers with the theme. Use for setting the overall feel of your app.
+
+Style is a collection of reusable styling information.
+- font weight for specific view
+- decalre a small set of common designs to use throughout the app - headers, subheaders, buttons
+
+Atributes are not reusable, so used for one view. Great for custom design.
+- margin, paddings, constraints
